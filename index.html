@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070b10">
+  <meta name="description" content="Sudo Iraq — a modern OSINT CTF investigation platform.">
+  <title>Sudo Iraq | OSINT CTF</title>
+  <link rel="icon" type="image/jpeg" href="assets/branding/sudo-iraq-logo.jpg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+
+  <main id="login-view" class="login-view">
+    <section class="login-card" aria-labelledby="login-title">
+      <div class="login-mark"><img src="assets/branding/sudo-iraq-logo.jpg" alt="Sudo Iraq logo"></div>
+      <p class="eyebrow">SECURE ACCESS // 01</p>
+      <h1 id="login-title"><span>SUDO</span> IRAQ</h1>
+      <p class="login-subtitle">OSINT CTF Platform</p>
+      <div class="auth-tabs" role="tablist" aria-label="Account access"><button id="login-tab" class="active" type="button" role="tab" aria-selected="true" data-auth-view="login">LOGIN</button><button id="register-tab" type="button" role="tab" aria-selected="false" data-auth-view="register">REGISTER</button></div>
+      <form id="login-form" class="login-form">
+        <label for="username">Username</label>
+        <div class="input-wrap"><span aria-hidden="true">@</span><input id="username" name="username" type="text" autocomplete="username" placeholder="Enter operator name" required></div>
+        <label for="password">Password</label>
+        <div class="input-wrap"><span aria-hidden="true">●</span><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter access key" required></div>
+        <button class="btn btn-primary login-btn" type="submit"><span>Login</span><span aria-hidden="true">→</span></button>
+      </form>
+      <form id="register-form" class="login-form is-hidden">
+        <label for="register-username">New username</label>
+        <div class="input-wrap"><span aria-hidden="true">@</span><input id="register-username" name="register-username" type="text" autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_-]{3,24}" title="Use 3–24 letters, numbers, _ or -" placeholder="Choose operator name" required></div>
+        <label for="register-password">Password</label>
+        <div class="input-wrap"><span aria-hidden="true">●</span><input id="register-password" name="register-password" type="password" autocomplete="new-password" minlength="4" placeholder="Create access key" required></div>
+        <label for="register-confirm">Confirm password</label>
+        <div class="input-wrap"><span aria-hidden="true">●</span><input id="register-confirm" name="register-confirm" type="password" autocomplete="new-password" minlength="4" placeholder="Repeat access key" required></div>
+        <button class="btn btn-primary login-btn" type="submit"><span>Create account</span><span aria-hidden="true">＋</span></button>
+      </form>
+      <div id="login-error" class="login-error" role="alert" aria-live="polite"></div>
+      <div class="login-status"><span class="pulse-dot"></span> Competition systems operational</div>
+      <p class="motto">Investigate. Verify. Connect the dots.</p>
+      <a class="instagram-link login-instagram" href="https://www.instagram.com/sudoiraq/" target="_blank" rel="noopener noreferrer" aria-label="Sudo Iraq on Instagram"><span>◎</span><span>Instagram <strong>@sudoiraq</strong></span><i>↗</i></a>
+    </section>
+  </main>
+
+  <div id="app-view" class="app-view is-hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="brand">
+        <div class="brand-mark"><img src="assets/branding/sudo-iraq-logo.jpg" alt="Sudo Iraq"></div>
+        <div><strong>Sudo Iraq</strong><span>OSINT CTF</span></div>
+      </div>
+      <nav aria-label="Main navigation">
+        <button class="nav-item active" data-page="dashboard"><span class="nav-icon">⌂</span><span>Dashboard</span></button>
+        <button class="nav-item" data-page="challenges"><span class="nav-icon">◇</span><span>Challenges</span><span id="challenge-count" class="nav-count">5</span></button>
+        <button class="nav-item" data-page="scoreboard"><span class="nav-icon">⌁</span><span>Scoreboard</span></button>
+      </nav>
+      <div id="admin-sidebar-controls" class="admin-sidebar-controls is-hidden"><p>ADMIN CONTROLS</p><button data-reset="mine"><span>↺</span> Reset Dashboard</button></div>
+      <div class="sidebar-footer">
+        <a class="instagram-link sidebar-instagram" href="https://www.instagram.com/sudoiraq/" target="_blank" rel="noopener noreferrer" aria-label="Sudo Iraq on Instagram"><span>◎</span><span>Instagram <strong>@sudoiraq</strong></span><i>↗</i></a>
+        <div class="system-state"><span class="pulse-dot"></span><span><strong>LIVE EVENT</strong><small>All systems online</small></span></div>
+        <button id="logout-btn" class="nav-item logout"><span class="nav-icon">↪</span><span>Logout</span></button>
+      </div>
+    </aside>
+
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <div class="workspace">
+      <header class="topbar">
+        <button id="menu-btn" class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <div class="breadcrumb"><span>sudo-iraq</span><b>/</b><span id="breadcrumb-current">dashboard</span></div>
+        <div class="operator-chip"><span class="avatar" id="header-avatar">OP</span><div><small>OPERATOR</small><strong><span id="header-username">Guest</span> <i id="admin-badge" class="admin-badge is-hidden">ADMIN</i></strong></div></div>
+      </header>
+
+      <main class="content">
+        <section id="dashboard-page" class="page active-page">
+          <div class="hero-panel">
+            <div class="hero-copy">
+              <p class="eyebrow"><span class="pulse-dot"></span> OPERATION ACTIVE</p>
+              <h2>Welcome, <span id="welcome-username">Operator</span></h2>
+              <h3>Welcome to Sudo Iraq OSINT CTF</h3>
+              <div id="admin-access-label" class="admin-access-label is-hidden"><span>◆</span> Administrator Access</div>
+              <p>Analyze the evidence, investigate open sources, and identify the correct locations.</p>
+              <button class="btn btn-primary" data-go="challenges">Begin investigation <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="radar" aria-hidden="true"><span class="radar-line"></span><i></i><i></i><i></i><b>33.3152° N<br>44.3661° E</b></div>
+          </div>
+
+          <div class="section-heading"><div><p class="eyebrow">MISSION CONTROL</p><h3>Investigation overview</h3></div><span id="last-sync">Local data secured</span></div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon">◇</span><small>TOTAL CHALLENGES</small></div><strong>5</strong><span class="stat-note">Across 4 disciplines</span></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon success">✓</span><small>SOLVED</small></div><strong id="solved-stat">0 <em>/ 5</em></strong><span class="stat-note">Keep investigating</span></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon cyan">⌁</span><small>SCORE</small></div><strong id="score-stat">0</strong><span class="stat-note">Investigation points</span></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon amber">↗</span><small>PROGRESS</small></div><strong id="progress-stat">0%</strong><span class="stat-note">Overall completion</span></article>
+          </div>
+
+          <article class="progress-panel">
+            <div class="progress-head"><div><span class="radar-mini">◎</span><div><h3>OSINT Investigation Progress</h3><p><span id="progress-solved-text">0</span> of 5 intelligence files resolved</p></div></div><strong id="progress-label">0%</strong></div>
+            <div class="progress-track"><span id="progress-bar"></span></div>
+            <div class="milestones"><span class="reached">START</span><span>20%</span><span>40%</span><span>60%</span><span>80%</span><span>MISSION COMPLETE</span></div>
+          </article>
+          <article id="completion-banner" class="completion-banner is-hidden"><span>✓</span><div><p>ALL FILES RESOLVED</p><h3>OSINT CTF Completed</h3><small>All investigations have been verified. Mission accomplished, operator.</small></div><strong>5 / 5</strong></article>
+
+          <article id="admin-panel" class="admin-panel is-hidden">
+            <div class="admin-panel-head"><div class="admin-shield">A</div><div><p>ADMIN CONTROL PANEL</p><h3>Competition management</h3></div><span>AUTHORIZED</span></div>
+            <div class="admin-panel-body">
+              <div class="admin-status-grid"><div><span>LOGGED IN AS</span><strong id="admin-panel-username">sudoiraq</strong></div><div><span>ROLE</span><strong>Administrator</strong></div><div><span>CTF STATUS</span><strong class="status-active"><i></i> Active</strong></div></div>
+              <div class="admin-actions"><button class="btn admin-reset-mine" data-reset="mine"><span>↺</span><span><strong>Reset My Progress</strong><small>Clear this dashboard only</small></span></button><button class="btn admin-reset-all" data-reset="all"><span>⚠</span><span><strong>Reset All Local Progress</strong><small>Reset every player's score</small></span></button></div>
+            </div>
+          </article>
+
+          <div class="section-heading compact"><div><p class="eyebrow">ACTIVE FILE</p><h3>Continue investigating</h3></div><button class="text-link" data-go="challenges">View all challenges →</button></div>
+          <article class="active-challenge" data-open-challenge="1">
+            <div class="challenge-no">01</div>
+            <div class="active-challenge-copy"><div class="badge-row"><span class="badge category">GEOLOCATION</span><span class="badge easy">EASY</span></div><h3>The Forgotten Square</h3><p>A photograph. No coordinates. Only what the camera saw.</p></div>
+            <div class="challenge-points"><strong>100</strong><span>POINTS</span></div>
+            <button class="round-action" aria-label="Open The Forgotten Square">→</button>
+          </article>
+        </section>
+
+        <section id="challenges-page" class="page">
+          <div class="page-title-row"><div><p class="eyebrow">INTELLIGENCE ARCHIVE</p><h2>Challenge files</h2><p>Select an active intelligence file and begin your investigation.</p></div><div class="archive-status"><span id="archive-solved">0</span><small>RESOLVED</small></div></div>
+          <div id="challenge-grid" class="challenge-grid"></div>
+        </section>
+
+        <section id="challenge-page" class="page">
+          <button class="back-link" data-go="challenges">← Back to challenge files</button>
+          <div class="challenge-header">
+            <div><p class="eyebrow">CHALLENGE 01 // ACTIVE FILE</p><h2>The Forgotten Square</h2><div class="badge-row"><span class="badge category">GEOLOCATION</span><span class="badge easy">EASY</span><span class="badge points">100 PTS</span><span id="detail-status" class="badge unsolved">UNSOLVED</span></div></div>
+            <div class="file-code"><span>FILE</span><strong>SI-GEO-001</strong></div>
+          </div>
+
+          <div class="investigation-layout">
+            <div class="investigation-main">
+              <article class="intel-card mission-card"><div class="card-title"><span>01</span><div><p>MISSION BRIEF</p><h3>Identify the location</h3></div></div><div class="brief-copy"><p>A photograph was captured somewhere in Baghdad.</p><p>No GPS coordinates. No location tag. Only what the camera saw.</p><p>Study the architecture, monuments, surrounding structures, and every visible detail.</p><p>Your mission is to identify the location shown in the photograph.</p><div class="arabic-mission" dir="rtl"><span>المهمة</span><strong>حدد اسم المكان الظاهر في الصورة.</strong></div></div></article>
+
+              <article class="intel-card evidence-card"><div class="card-title"><span>02</span><div><p>EVIDENCE</p><h3>Visual intelligence</h3></div><small>CLICK TO ENLARGE</small></div><button id="evidence-button" class="evidence-frame" aria-label="Enlarge evidence image"><img src="assets/challenges/challenge-01.jpg" alt="Urban architecture evidence from an unknown location in Baghdad"><span class="image-scan"></span><span class="zoom-label">＋ ENLARGE</span><span class="evidence-stamp">EVIDENCE // 01</span></button><div class="evidence-meta"><span>TYPE: IMAGE</span><span>SOURCE: FIELD CAPTURE</span><span>METADATA: STRIPPED</span></div></article>
+
+              <article class="intel-card"><div class="card-title"><span>03</span><div><p>INVESTIGATION</p><h3>Analyze open sources</h3></div></div><p class="arabic-copy" dir="rtl">استخدم مصادر المعلومات المفتوحة وحلل الأدلة الظاهرة في الصورة للوصول إلى الموقع.</p><button id="hint-btn" class="btn btn-secondary hint-btn" aria-controls="hint-box" aria-expanded="false" dir="rtl">⌁ عرض تلميح</button><div id="hint-box" class="hint-box is-hidden" dir="rtl"><span>تلميح استخباراتي</span><p>ركز على التمثال وطراز المبنى والمنارة الظاهرة في الخلفية.</p></div></article>
+            </div>
+
+            <aside class="submission-column">
+              <article class="intel-card submit-card"><div class="card-title"><span>04</span><div><p>SUBMIT ANSWER</p><h3>Report your finding</h3></div></div><p dir="rtl">الإجابة هي اسم المكان باللغة العربية فقط.</p><form id="answer-form" class="answer-form" data-challenge-id="1" dir="rtl"><label for="answer-input">اسم المكان</label><input id="answer-input" type="text" autocomplete="off" placeholder="اكتب اسم المكان بالعربي..." required><button id="answer-btn" class="btn btn-primary" type="submit">تحقق من الإجابة <span>←</span></button></form><div id="answer-message" class="answer-message" role="status" aria-live="polite"></div></article>
+              <article class="intel-card protocol-card"><p class="eyebrow">FIELD PROTOCOL</p><ul><li><span>01</span> Observe every visible detail</li><li><span>02</span> Cross-reference open sources</li><li><span>03</span> Verify before submitting</li></ul></article>
+            </aside>
+          </div>
+        </section>
+
+        <section id="challenge2-page" class="page">
+          <button class="back-link" data-go="challenges">← Back to challenge files</button>
+          <div class="challenge-header">
+            <div><p class="eyebrow">CHALLENGE 02 // ACTIVE FILE</p><h2>The Condor</h2><div class="badge-row"><span class="badge category">PERSON OSINT</span><span class="badge easy">EASY</span><span class="badge points">200 PTS</span><span id="detail-status-2" class="badge unsolved">UNSOLVED</span></div></div>
+            <div class="file-code"><span>FILE</span><strong>SI-PER-002</strong></div>
+          </div>
+
+          <div class="investigation-layout">
+            <div class="investigation-main">
+              <article class="intel-card mission-card">
+                <div class="card-title"><span>01</span><div><p>MISSION BRIEF</p><h3>Identify the person</h3></div></div>
+                <div class="brief-copy" dir="rtl">
+                  <p>شخصية أمريكية اشتهرت في عالم الاختراق والأمن السيبراني.</p>
+                  <p>بدأ اهتمامه بالأنظمة والتقنية في سن مبكرة، وأصبح لاحقاً واحداً من أشهر الأسماء المرتبطة بتاريخ الاختراق، قبل أن ينتقل للعمل في مجال الأمن السيبراني والاستشارات.</p>
+                  <p>كان يُعرف أيضاً بلقب:</p>
+                  <div class="alias-signal" dir="ltr"><span>KNOWN ALIAS</span><strong>“The Condor”</strong><i>IDENTITY: UNKNOWN</i></div>
+                </div>
+              </article>
+
+              <article class="intel-card dossier-card">
+                <div class="card-title"><span>02</span><div><p>PERSON DOSSIER</p><h3>Subject profile</h3></div><small>OPEN-SOURCE LEADS</small></div>
+                <div class="dossier-grid">
+                  <div class="redacted-portrait" aria-label="Redacted person profile"><span>?</span><i>SUBJECT<br>REDACTED</i></div>
+                  <div class="dossier-data">
+                    <div><span>NATIONALITY</span><strong>American</strong></div>
+                    <div><span>FIELD</span><strong>Cybersecurity</strong></div>
+                    <div><span>KNOWN AS</span><strong>The Condor</strong></div>
+                    <div><span>TARGET DATA</span><strong class="classified">██ / ██ / ████</strong></div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="intel-card">
+                <div class="card-title"><span>03</span><div><p>INVESTIGATION</p><h3>Search the open web</h3></div></div>
+                <div class="arabic-mission" dir="rtl"><span>المهمة</span><strong>ابحث عن الشخصية ثم حدد تاريخ ميلاده الكامل.</strong><small>اكتب الإجابة بهذا الشكل: يوم/شهر/سنة</small></div>
+                <button id="hint-btn-2" class="btn btn-secondary hint-btn" aria-controls="hint-box-2" aria-expanded="false" dir="rtl">⌁ عرض تلميح</button>
+                <div id="hint-box-2" class="hint-box is-hidden" dir="rtl"><span>تلميح استخباراتي</span><p>ابحث عن لقب The Condor وعلاقته بتاريخ الـCybersecurity.</p></div>
+              </article>
+            </div>
+
+            <aside class="submission-column">
+              <article class="intel-card submit-card">
+                <div class="card-title"><span>04</span><div><p>SUBMIT ANSWER</p><h3>Report date of birth</h3></div></div>
+                <p dir="rtl">أدخل تاريخ الميلاد الكامل بالصيغة المطلوبة.</p>
+                <form id="answer-form-2" class="answer-form" data-challenge-id="2" dir="rtl">
+                  <label for="answer-input-2">تاريخ الميلاد</label>
+                  <input id="answer-input-2" type="text" inputmode="numeric" autocomplete="off" placeholder="يوم/شهر/سنة" pattern="[0-9]{2}/[0-9]{2}/[0-9]{4}" title="اكتب التاريخ بهذا الشكل: 15/10/1980" required>
+                  <button id="answer-btn-2" class="btn btn-primary" type="submit">تحقق من الإجابة <span>←</span></button>
+                </form>
+                <div id="answer-message-2" class="answer-message" role="status" aria-live="polite"></div>
+              </article>
+              <article class="intel-card protocol-card"><p class="eyebrow">SOURCE DISCIPLINE</p><ul><li><span>01</span> Identify the alias owner</li><li><span>02</span> Cross-check reliable sources</li><li><span>03</span> Submit the exact date</li></ul></article>
+            </aside>
+          </div>
+        </section>
+
+        <section id="challenge3-page" class="page">
+          <button class="back-link" data-go="challenges">← Back to challenge files</button>
+          <div class="challenge-header advisory-header">
+            <div><p class="eyebrow">CHALLENGE 03 // SECURITY ADVISORY</p><h2>Find The Vulnerability</h2><div class="badge-row"><span class="badge category">VULNERABILITY OSINT</span><span class="badge medium">MEDIUM</span><span class="badge critical">CRITICAL</span><span class="badge points">300 PTS</span><span id="detail-status-3" class="badge unsolved">UNSOLVED</span></div></div>
+            <div class="file-code"><span>ADVISORY</span><strong>SI-VUL-003</strong></div>
+          </div>
+
+          <div class="investigation-layout">
+            <div class="investigation-main">
+              <article class="intel-card mission-card">
+                <div class="card-title"><span>01</span><div><p>MISSION BRIEF</p><h3>Identify the vulnerability</h3></div></div>
+                <div class="brief-copy" dir="rtl">
+                  <p>في أواخر عام 2021 ظهرت ثغرة أمنية شديدة الخطورة داخل مكتبة مفتوحة المصدر مستخدمة بشكل واسع في تطبيقات Java.</p>
+                  <p>المكتبة مسؤولة عن تسجيل الأحداث والرسائل داخل التطبيقات.</p>
+                  <p>كانت المشكلة مرتبطة بميزة تسمح بالتعامل مع مراجع خارجية من خلال JNDI.</p>
+                  <p>حصلت الثغرة على مستوى خطورة مرتفع جداً، وانتشر تأثيرها على عدد ضخم من الأنظمة والمنتجات حول العالم.</p>
+                  <p>مهمتك هي استخدام المصادر المفتوحة وقواعد بيانات الثغرات لتحديد رقم CVE الصحيح.</p>
+                </div>
+              </article>
+
+              <article class="intel-card advisory-card">
+                <div class="card-title"><span>02</span><div><p>RESEARCH DATA</p><h3>Security advisory clues</h3></div><small>STATUS: UNRESOLVED</small></div>
+                <div class="clue-terminal" role="table" aria-label="Vulnerability research clues">
+                  <div><span>DISCLOSURE YEAR</span><strong>2021</strong></div>
+                  <div><span>ECOSYSTEM</span><strong class="java-tag">Java</strong></div>
+                  <div><span>TYPE</span><strong>Logging Library</strong></div>
+                  <div><span>RELATED FEATURE</span><strong>JNDI</strong></div>
+                  <div><span>SEVERITY</span><strong class="critical-text">Critical</strong></div>
+                  <div><span>OPEN SOURCE</span><strong>Yes</strong></div>
+                  <div><span>GLOBAL IMPACT</span><strong>Very High</strong></div>
+                  <div class="terminal-target"><span>CVE</span><strong>???</strong></div>
+                </div>
+              </article>
+
+              <article class="intel-card">
+                <div class="card-title"><span>03</span><div><p>OBJECTIVE</p><h3>Resolve the advisory</h3></div></div>
+                <div class="arabic-mission" dir="rtl"><span>المهمة</span><strong>حدد رقم CVE الخاص بالثغرة.</strong><small>اكتب رقم CVE فقط — الصيغة: CVE-YYYY-NNNNN</small></div>
+                <button id="hint-btn-3" class="btn btn-secondary hint-btn" aria-controls="hint-box-3" aria-expanded="false" dir="rtl">⌁ عرض تلميح</button>
+                <div id="hint-box-3" class="hint-box hint-stack is-hidden" dir="rtl"><div><span>Hint 01</span><p>ركز بحثك على ثغرة ظهرت في ديسمبر 2021 مرتبطة بمكتبة Java للـ Logging.</p></div><div><span>Hint 02</span><p>الميزة المرتبطة بالمشكلة كانت JNDI Lookup.</p></div></div>
+              </article>
+            </div>
+
+            <aside class="submission-column">
+              <article class="intel-card submit-card">
+                <div class="card-title"><span>04</span><div><p>SUBMIT CVE</p><h3>Report the identifier</h3></div></div>
+                <p dir="rtl">أدخل المعرّف الأمني بالصيغة القياسية.</p>
+                <form id="answer-form-3" class="answer-form" data-challenge-id="3" dir="rtl">
+                  <label for="answer-input-3">CVE Number</label>
+                  <input id="answer-input-3" class="ltr-input" type="text" autocomplete="off" autocapitalize="characters" placeholder="CVE-YYYY-NNNNN" pattern="[Cc][Vv][Ee]-[0-9]{4}-[0-9]{4,7}" title="اكتب رقم CVE بالصيغة القياسية" required>
+                  <button id="answer-btn-3" class="btn btn-primary" type="submit">تحقق من الإجابة <span>←</span></button>
+                </form>
+                <div id="answer-message-3" class="answer-message" role="status" aria-live="polite"></div>
+              </article>
+              <article class="intel-card protocol-card"><p class="eyebrow">RESEARCH PROTOCOL</p><ul><li><span>01</span> Isolate the affected ecosystem</li><li><span>02</span> Search trusted CVE databases</li><li><span>03</span> Confirm feature and timeline</li></ul></article>
+            </aside>
+          </div>
+        </section>
+
+        <section id="challenge4-page" class="page">
+          <button class="back-link" data-go="challenges">← Back to challenge files</button>
+          <div class="challenge-header identity-header">
+            <div><p class="eyebrow">CHALLENGE 04 // IDENTITY FILE</p><h2>The President's Son</h2><div class="badge-row"><span class="badge category">PERSON OSINT</span><span class="badge medium">MEDIUM</span><span class="badge points">400 PTS</span><span id="detail-status-4" class="badge unsolved">UNSOLVED</span></div></div>
+            <div class="file-code"><span>CASE FILE</span><strong>SI-PER-004</strong></div>
+          </div>
+
+          <div class="investigation-layout">
+            <div class="investigation-main">
+              <article class="intel-card mission-card">
+                <div class="card-title"><span>01</span><div><p>MISSION BRIEF</p><h3>Resolve the identity</h3></div></div>
+                <div class="brief-copy" dir="rtl">
+                  <p>شخصية سياسية شهيرة من القرن العشرين تولت رئاسة دولة كبرى في بداية الستينيات.</p>
+                  <p>لم يكمل هذا الرئيس فترته الرئاسية، بعد تعرضه للاغتيال أثناء وجوده في المنصب.</p>
+                  <p>كان لديه ابن أصبح لاحقاً شخصية معروفة بحد ذاته.</p>
+                  <p>درس الابن القانون، وعمل لفترة في المجال القانوني، ثم انتقل لاحقاً إلى مجال الإعلام والنشر.</p>
+                  <p>شارك في تأسيس مجلة سياسية معروفة، لكنه توفي في حادث مأساوي قبل بداية الألفية الجديدة بقليل.</p>
+                  <p>مهمتك هي استخدام مصادر المعلومات المفتوحة للوصول إلى الاسم الكامل لهذا الابن.</p>
+                </div>
+              </article>
+
+              <article class="intel-card identity-card">
+                <div class="card-title"><span>02</span><div><p>PUBLIC RECORDS</p><h3>Identity clues</h3></div><small>SUBJECT: REDACTED</small></div>
+                <div class="identity-layout">
+                  <div class="identity-seal"><span>?</span><small>FULL NAME<br>CLASSIFIED</small></div>
+                  <div class="identity-clues">
+                    <div><span>FATHER</span><strong>Former President</strong></div>
+                    <div><span>ERA</span><strong>Early 1960s</strong></div>
+                    <div><span>EVENT</span><strong>Assassinated While In Office</strong></div>
+                    <div><span>SON PROFESSION</span><strong>Lawyer / Publisher</strong></div>
+                    <div><span>MEDIA PROJECT</span><strong>Political Magazine</strong></div>
+                    <div><span>DEATH</span><strong>Aviation Accident</strong></div>
+                    <div><span>TARGET</span><strong>Full Name</strong></div>
+                    <div><span>ANSWER</span><strong class="classified">████ █ ███████ ██</strong></div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="intel-card timeline-card">
+                <div class="card-title"><span>03</span><div><p>OBJECTIVE</p><h3>Connect the timeline</h3></div></div>
+                <div class="case-timeline"><div><i></i><span>Early 1960s</span><strong>Presidential era</strong></div><div><i></i><span>Legal career</span><strong>Law and public service</strong></div><div><i></i><span>Media</span><strong>Political publishing</strong></div><div><i></i><span>Before 2000</span><strong>Aviation accident</strong></div></div>
+                <div class="arabic-mission" dir="rtl"><span>المهمة</span><strong>حدد الاسم الكامل لابن الرئيس.</strong><small>اكتب الاسم الكامل باللغة الإنجليزية.</small></div>
+                <button id="hint-btn-4" class="btn btn-secondary hint-btn" aria-controls="hint-box-4" aria-expanded="false" dir="rtl">⌁ عرض تلميح</button>
+                <div id="hint-box-4" class="hint-box hint-stack is-hidden" dir="rtl"><div><span>Hint 01</span><p>الرئيس المقصود تعرض للاغتيال عام 1963.</p></div><div><span>Hint 02</span><p>الابن ارتبط بمجلة سياسية اسمها George.</p></div></div>
+              </article>
+            </div>
+
+            <aside class="submission-column">
+              <article class="intel-card submit-card">
+                <div class="card-title"><span>04</span><div><p>SUBMIT FULL NAME</p><h3>Report the identity</h3></div></div>
+                <p dir="rtl">أدخل الاسم الكامل باللغة الإنجليزية.</p>
+                <form id="answer-form-4" class="answer-form" data-challenge-id="4" dir="rtl">
+                  <label for="answer-input-4">Full name</label>
+                  <input id="answer-input-4" class="ltr-input" type="text" autocomplete="off" placeholder="Enter full name..." required>
+                  <button id="answer-btn-4" class="btn btn-primary" type="submit">تحقق من الإجابة <span>←</span></button>
+                </form>
+                <div id="answer-message-4" class="answer-message" role="status" aria-live="polite"></div>
+              </article>
+              <article class="intel-card protocol-card"><p class="eyebrow">IDENTITY PROTOCOL</p><ul><li><span>01</span> Build the father's timeline</li><li><span>02</span> Trace public biographical records</li><li><span>03</span> Verify the complete name</li></ul></article>
+            </aside>
+          </div>
+        </section>
+
+        <section id="challenge5-page" class="page">
+          <button class="back-link" data-go="challenges">← Back to challenge files</button>
+          <div class="challenge-header social-header">
+            <div><p class="eyebrow">CHALLENGE 05 // FINAL INVESTIGATION</p><h2>Follow The Name</h2><div class="badge-row"><span class="badge category">SOCIAL MEDIA OSINT</span><span class="badge medium">MEDIUM</span><span class="badge points">500 PTS</span><span id="detail-status-5" class="badge unsolved">UNSOLVED</span></div></div>
+            <div class="file-code"><span>CASE FILE</span><strong>SI-SOC-005</strong></div>
+          </div>
+
+          <div class="investigation-layout">
+            <div class="investigation-main">
+              <article class="intel-card mission-card">
+                <div class="card-title"><span>01</span><div><p>MISSION BRIEF</p><h3>Notice. Pivot. Investigate.</h3></div></div>
+                <div class="brief-copy" dir="rtl">
+                  <p>لا تحتاج في هذا التحقيق إلى البدء من الصفر.</p>
+                  <p>المعلومة الأولى التي تحتاجها كانت أمامك منذ اللحظة التي دخلت فيها هذه المنصة.</p>
+                  <p>هناك اسم يتكرر أكثر من مرة داخل الواجهة التي تستخدمها الآن.</p>
+                  <p>قد يكون هذا الاسم هو نقطة البداية.</p>
+                  <p>استخدمه ككلمة بحث في المصادر العامة، وحاول العثور على صفحة أو حساب مرتبط به.</p>
+                  <p>بعد الوصول إلى المكان الصحيح، لا تتوقف عند المنشورات.</p>
+                  <p>أحياناً تكون المعلومة المهمة مخفية في مكان يمر عليه الجميع دون ملاحظة.</p>
+                  <p>مهمتك هي العثور على الـFlag.</p>
+                </div>
+              </article>
+
+              <article class="intel-card pivot-card">
+                <div class="card-title"><span>02</span><div><p>INVESTIGATION PANEL</p><h3>Social pivot parameters</h3></div><small>TRACE STATUS: UNKNOWN</small></div>
+                <div class="pivot-layout">
+                  <div class="pivot-terminal" role="table" aria-label="Social media investigation parameters">
+                    <div><span>STARTING POINT</span><strong>Already visible</strong></div>
+                    <div><span>SOURCE</span><strong>Public Social Media</strong></div>
+                    <div><span>SEARCH KEY</span><strong>Repeated Name</strong></div>
+                    <div><span>TARGET AREA</span><strong>Posts / Comments</strong></div>
+                    <div><span>FINAL OBJECTIVE</span><strong>Hidden Flag</strong></div>
+                    <div><span>FLAG FORMAT</span><strong>sudo{***}</strong></div>
+                    <div><span>STATUS</span><strong class="unknown-text">UNKNOWN</strong></div>
+                  </div>
+                  <div class="pivot-flow" aria-label="Investigation flow">
+                    <div><span>01</span><strong>PLATFORM</strong></div><i>↓</i>
+                    <div><span>02</span><strong>REPEATED NAME</strong></div><i>↓</i>
+                    <div><span>03</span><strong>PUBLIC SEARCH</strong></div><i>↓</i>
+                    <div><span>04</span><strong>SOCIAL PROFILE</strong></div><i>↓</i>
+                    <div><span>05</span><strong>POST</strong></div><i>↓</i>
+                    <div class="flow-focus"><span>06</span><strong>COMMENTS</strong></div><i>↓</i>
+                    <div class="flow-target"><span>07</span><strong>FLAG</strong></div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="intel-card clue-list-card">
+                <div class="card-title"><span>03</span><div><p>INVESTIGATION CLUES</p><h3>Follow the trace</h3></div></div>
+                <ul class="investigation-clues">
+                  <li><span>01</span><p>The first clue is already on your screen.</p></li>
+                  <li><span>02</span><p>A repeated identity can become a search keyword.</p></li>
+                  <li><span>03</span><p>Public social media is your next pivot.</p></li>
+                  <li><span>04</span><p>Do not stop at the post itself.</p></li>
+                  <li><span>05</span><p>The important trace is inside a comment.</p></li>
+                </ul>
+                <div class="arabic-mission" dir="rtl"><span>المهمة</span><strong>حدد الاسم المتكرر واستخدمه كنقطة انطلاق للبحث خارج المنصة.</strong><small>اعثر على الصفحة العامة، راجع المنشورات والتعليقات، ثم استخرج الـFlag واكتبه كما هو.</small></div>
+                <button id="hint-btn-5" class="btn btn-secondary hint-btn" aria-controls="hint-box-5" aria-expanded="false" dir="rtl">⌁ عرض تلميح</button>
+                <div id="hint-box-5" class="hint-box hint-stack is-hidden" dir="rtl">
+                  <div><span>Hint 01</span><p>نقطة البداية موجودة داخل تصميم المنصة نفسها.</p></div>
+                  <div><span>Hint 02</span><p>ركز على الاسم الذي يظهر في أكثر من مكان داخل الواجهة.</p></div>
+                  <div><span>Hint 03</span><p>استخدم الاسم كـ Username أو Search Keyword على منصات التواصل الاجتماعي.</p></div>
+                  <div><span>Hint 04</span><p>بعد العثور على الصفحة، ركز على التعليقات أكثر من محتوى المنشور.</p></div>
+                </div>
+              </article>
+            </div>
+
+            <aside class="submission-column">
+              <article class="intel-card submit-card">
+                <div class="card-title"><span>04</span><div><p>SUBMIT FLAG</p><h3>Report the hidden trace</h3></div></div>
+                <p dir="rtl">أدخل الـFlag تماماً كما وجدته.</p>
+                <form id="answer-form-5" class="answer-form" data-challenge-id="5" dir="rtl">
+                  <label for="answer-input-5">Flag</label>
+                  <input id="answer-input-5" class="ltr-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sudo{...}" required>
+                  <button id="answer-btn-5" class="btn btn-primary" type="submit">تحقق من الفلاك <span>←</span></button>
+                </form>
+                <div id="answer-message-5" class="answer-message" role="status" aria-live="polite"></div>
+              </article>
+              <article class="intel-card protocol-card"><p class="eyebrow">PIVOT PROTOCOL</p><ul><li><span>01</span> Observe the current environment</li><li><span>02</span> Pivot to public sources</li><li><span>03</span> Inspect the conversation layer</li></ul></article>
+            </aside>
+          </div>
+        </section>
+
+        <section id="scoreboard-page" class="page">
+          <div class="page-title-row"><div><p class="eyebrow">GLOBAL RANKINGS</p><h2>Scoreboard</h2><p>Top investigators ranked by verified intelligence.</p></div><div class="live-chip"><span class="pulse-dot"></span> LIVE</div></div>
+          <div id="podium-body" class="podium"></div>
+          <article class="score-table-card"><div class="table-head"><span>RANK</span><span>PLAYER</span><span>SOLVED</span><span>SCORE</span></div><div id="scoreboard-body"></div></article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="image-modal" class="image-modal" role="dialog" aria-modal="true" aria-label="Enlarged evidence image" aria-hidden="true">
+    <button id="modal-close" aria-label="Close image">×</button>
+    <img src="assets/challenges/challenge-01.jpg" alt="Enlarged urban architecture evidence">
+    <span>EVIDENCE // SI-GEO-001</span>
+  </div>
+
+  <div id="reset-modal" class="reset-modal" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title" aria-hidden="true">
+    <article class="reset-dialog">
+      <div class="reset-warning-icon">!</div>
+      <p class="eyebrow">ADMINISTRATIVE ACTION</p>
+      <h2 id="reset-modal-title">Reset Dashboard?</h2>
+      <p id="reset-modal-copy" class="reset-copy" dir="auto">سيتم حذف تقدم التحديات والنقاط وحالة التحديات المخزنة محلياً.</p>
+      <p id="reset-modal-question" class="reset-question" dir="auto">هل أنت متأكد من المتابعة؟</p>
+      <label id="reset-confirm-wrap" class="reset-confirm-wrap is-hidden" for="reset-confirm-input"><span>SECURITY CONFIRMATION</span><input id="reset-confirm-input" type="text" autocomplete="off" spellcheck="false" placeholder="Type RESET to continue"></label>
+      <div class="reset-dialog-actions"><button id="cancel-reset-btn" class="btn btn-secondary" type="button">Cancel</button><button id="confirm-reset-btn" class="btn reset-danger" type="button">Reset</button></div>
+    </article>
+  </div>
+
+  <div id="reset-toast" class="reset-toast" role="status" aria-live="polite"><span>✓</span><div><strong>Dashboard Reset Successful ✅</strong><small>All challenge progress has been reset.</small></div></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
