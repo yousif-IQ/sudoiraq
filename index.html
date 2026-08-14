@@ -6,15 +6,15 @@
   <meta name="theme-color" content="#070b10">
   <meta name="description" content="Sudo Iraq — a modern OSINT CTF investigation platform.">
   <title>Sudo Iraq | OSINT CTF</title>
-  <link rel="icon" type="image/jpeg" href="assets/branding/sudo-iraq-logo.jpg">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/jpeg" href="sudo-iraq-logo.jpg">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="noise" aria-hidden="true"></div>
 
   <main id="login-view" class="login-view">
     <section class="login-card" aria-labelledby="login-title">
-      <div class="login-mark"><img src="assets/branding/sudo-iraq-logo.jpg" alt="Sudo Iraq logo"></div>
+      <div class="login-mark"><img src="sudo-iraq-logo.jpg" alt="Sudo Iraq logo"></div>
       <p class="eyebrow">SECURE ACCESS // 01</p>
       <h1 id="login-title"><span>SUDO</span> IRAQ</h1>
       <p class="login-subtitle">OSINT CTF Platform</p>
@@ -45,7 +45,7 @@
   <div id="app-view" class="app-view is-hidden">
     <aside id="sidebar" class="sidebar">
       <div class="brand">
-        <div class="brand-mark"><img src="assets/branding/sudo-iraq-logo.jpg" alt="Sudo Iraq"></div>
+        <div class="brand-mark"><img src="sudo-iraq-logo.jpg" alt="Sudo Iraq"></div>
         <div><strong>Sudo Iraq</strong><span>OSINT CTF</span></div>
       </div>
       <nav aria-label="Main navigation">
@@ -132,7 +132,7 @@
             <div class="investigation-main">
               <article class="intel-card mission-card"><div class="card-title"><span>01</span><div><p>MISSION BRIEF</p><h3>Identify the location</h3></div></div><div class="brief-copy"><p>A photograph was captured somewhere in Baghdad.</p><p>No GPS coordinates. No location tag. Only what the camera saw.</p><p>Study the architecture, monuments, surrounding structures, and every visible detail.</p><p>Your mission is to identify the location shown in the photograph.</p><div class="arabic-mission" dir="rtl"><span>المهمة</span><strong>حدد اسم المكان الظاهر في الصورة.</strong></div></div></article>
 
-              <article class="intel-card evidence-card"><div class="card-title"><span>02</span><div><p>EVIDENCE</p><h3>Visual intelligence</h3></div><small>CLICK TO ENLARGE</small></div><button id="evidence-button" class="evidence-frame" aria-label="Enlarge evidence image"><img src="assets/challenges/challenge-01.jpg" alt="Urban architecture evidence from an unknown location in Baghdad"><span class="image-scan"></span><span class="zoom-label">＋ ENLARGE</span><span class="evidence-stamp">EVIDENCE // 01</span></button><div class="evidence-meta"><span>TYPE: IMAGE</span><span>SOURCE: FIELD CAPTURE</span><span>METADATA: STRIPPED</span></div></article>
+              <article class="intel-card evidence-card"><div class="card-title"><span>02</span><div><p>EVIDENCE</p><h3>Visual intelligence</h3></div><small>CLICK TO ENLARGE</small></div><button id="evidence-button" class="evidence-frame" aria-label="Enlarge evidence image"><img src="challenge-01.jpg" alt="Urban architecture evidence from an unknown location in Baghdad"><span class="image-scan"></span><span class="zoom-label">＋ ENLARGE</span><span class="evidence-stamp">EVIDENCE // 01</span></button><div class="evidence-meta"><span>TYPE: IMAGE</span><span>SOURCE: FIELD CAPTURE</span><span>METADATA: STRIPPED</span></div></article>
 
               <article class="intel-card"><div class="card-title"><span>03</span><div><p>INVESTIGATION</p><h3>Analyze open sources</h3></div></div><p class="arabic-copy" dir="rtl">استخدم مصادر المعلومات المفتوحة وحلل الأدلة الظاهرة في الصورة للوصول إلى الموقع.</p><button id="hint-btn" class="btn btn-secondary hint-btn" aria-controls="hint-box" aria-expanded="false" dir="rtl">⌁ عرض تلميح</button><div id="hint-box" class="hint-box is-hidden" dir="rtl"><span>تلميح استخباراتي</span><p>ركز على التمثال وطراز المبنى والمنارة الظاهرة في الخلفية.</p></div></article>
             </div>
@@ -415,7 +415,7 @@
 
   <div id="image-modal" class="image-modal" role="dialog" aria-modal="true" aria-label="Enlarged evidence image" aria-hidden="true">
     <button id="modal-close" aria-label="Close image">×</button>
-    <img src="assets/challenges/challenge-01.jpg" alt="Enlarged urban architecture evidence">
+    <img src="challenge-01.jpg" alt="Enlarged urban architecture evidence">
     <span>EVIDENCE // SI-GEO-001</span>
   </div>
 
@@ -433,6 +433,6 @@
 
   <div id="reset-toast" class="reset-toast" role="status" aria-live="polite"><span>✓</span><div><strong>Dashboard Reset Successful ✅</strong><small>All challenge progress has been reset.</small></div></div>
 
-  <script src="js/app.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
